@@ -4933,7 +4933,7 @@ async function loadAllInvoices(){
 
   const [{ data: invData }, { data: planData }, { data: shippedData }] = await Promise.all([
     sb.from('invoices').select('invoice_no,container_count,destination')
-      .eq('year', new Date().getFullYear())
+      .in('year', [new Date().getFullYear()-1, new Date().getFullYear(), new Date().getFullYear()+1])   // ปีปัจจุบัน ±1 — กันตกช่วงข้ามปี (บุคกิ้ง ธ.ค. จับคู่อินวอยซ์ ม.ค. ปีหน้า year=ปีถัดไป · RCN 30 ธ.ค.69)
       .order('invoice_no'),
     sb.from('vessel_plan').select('invoice_no,vessel_name,sail_date')
       .not('invoice_no','like','LOY-%'),
